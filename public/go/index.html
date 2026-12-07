@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>開啟中</title>
+<body style="font-family:sans-serif;font-size:20px;padding:24px;text-align:center">
+<p id="msg">連結不完整，請回到訊息重新打開。</p>
+<p><a id="go" hidden>點這裡繼續</a></p>
+<script>
+// 只轉往區域網絡位址的指定路徑。# 後面的內容不會傳給放這個頁面的伺服器。
+var ALLOWED = /^(192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}):\d{2,5}\/[tf]\/[A-Za-z0-9_-]{4,100}$/;
+var target = location.hash.slice(1);
+if (ALLOWED.test(target)) {
+  var url = "http://" + target;
+  var a = document.getElementById("go");
+  a.href = url;
+  a.hidden = false;
+  document.getElementById("msg").textContent = "開啟中……打不開時請確認手機連着診所 Wi-Fi。";
+  location.replace(url);
+}
+</script>
+</body>
+</html>
