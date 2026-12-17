@@ -72,7 +72,7 @@ src/
 ├─ router.ts / routes.ts   # 路由定義
 ├─ entry-server.tsx        # SSR render
 ├─ index.css               # Tailwind 入口
-├─ component/              # RootLayout、SiteLayout（NavBar / ContactWidget / MoveTopButton）
+├─ component/              # RootLayout、SiteLayout（NavBar / ContactWidget / MoveTopButton）、MusicPlayer
 ├─ page/                   # Home / Theory / Spirit / Contact / Pricing / Charity
 │  └─ <Page>/{index.tsx, index.css, constant.ts, type.ts, component/, hook/, asset/}
 └─ seo/                    # Seo.tsx、config.ts、routes.json

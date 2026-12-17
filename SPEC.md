@@ -99,7 +99,7 @@
 - `<audio>`（`Home/index.tsx` 的 `music.mp3`）無 `loop`：每輪只播一次。
 - 播完觸發 `ended`，將 `isPlaying` 設為 `false`，聆聽按鈕回到 idle。
 - 再次 `play()` 時若 `audio.ended`，先將 `currentTime` 歸零再播。
-- 點擊任一元素導航前 `fadeOut(1000ms)` 淡出；離開首頁時 pause。內容頁（如 `/theory`）沒有音訊。
+- 點擊任一元素導航前 `fadeOut(1000ms)` 淡出；離開首頁時 pause。`/theory` 有自己的聆聽鍵（見 4.2）；其他內容頁沒有音訊。
 - 播放時重啟歌詞動畫（雙行歌詞）。
 
 **版面**
@@ -112,6 +112,7 @@
 
 - 標題「全治氣針治療理論」，撰文：劍峰醫師 ｜ 治療理論：木。
 - 內容段落：醫師背景、恩師致謝名單（`MENTORS`）、退化性病變挑戰、頻率治療手法、氣針與古典五行波形。
+- 標題下有「聆聽」鍵（`component/MusicPlayer`，音樂 `Theory/asset/fingertip-qi-needle.m4a`，約 1 分 55 秒）：不自動播放、不循環；歌詞與首頁相同，顯示時間跟隨音樂長度，暫停時一併暫停。
 - 以「木」圖作浮水印背景；提供返回首頁連結（頂部 + 底部）。
 
 ### 4.3 心法 `/spirit`

@@ -1,6 +1,11 @@
 import React from "react";
 import {Link} from "react-router";
+import MusicAsset from "./asset/fingertip-qi-needle.m4a";
+import PlayActiveImage from "./asset/play-active.webp";
+import PlayImage from "./asset/play.webp";
 import WoodImage from "./asset/wood.webp";
+import {MusicPlayer} from "../../component/MusicPlayer";
+import {LYRICS_LINE_1, LYRICS_LINE_2} from "../Home/constant";
 import type {TheoryCssVars} from "./type";
 import "./index.css";
 
@@ -21,6 +26,8 @@ export const TheoryPage = () => {
                     <h1 className="theory-page__title">全治氣針治療理論</h1>
                     <div className="theory-page__meta">撰文：劍峰醫師 ｜ 治療理論：木</div>
                 </div>
+
+                <MusicPlayer src={MusicAsset} idleImage={PlayImage} activeImage={PlayActiveImage} lines={[LYRICS_LINE_2, LYRICS_LINE_1]} />
 
                 <p className="theory-page__text">
                     劍峰醫師在求學時期，因母親深受病痛折磨，深切體會到健康對個人及整個家庭的深遠影響，因而決定將此生奉獻於健康事業。從赴英國修讀醫療科學，到北京攻讀中醫理論博士，沿途有幸得到多位良師益友的悉心指導與啟發。
