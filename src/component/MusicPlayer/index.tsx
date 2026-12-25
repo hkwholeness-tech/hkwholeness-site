@@ -68,9 +68,9 @@ export const MusicPlayer = (props: Props) => {
         setCurrentTime(null);
     };
 
-    // 開始播放後顯示上一句、目前句、下一句；前奏時 active 為 -1
+    // 開始播放後兩句一組顯示，唱到下一組才跳；前奏時 active 為 -1
     const active = currentTime === null ? null : props.lines.filter(line => line.time <= currentTime).length - 1;
-    const first = active === null ? 0 : Math.min(Math.max(active - 1, 0), props.lines.length - 3);
+    const first = active === null ? 0 : Math.max(active - (active % 2), 0);
 
     return (
         <div ref={rootRef} className="music-player" data-playing={isPlaying}>
@@ -80,7 +80,7 @@ export const MusicPlayer = (props: Props) => {
             </button>
             <div className="music-player__lyrics">
                 {active !== null &&
-                    props.lines.slice(first, first + 3).map((line, i) => (
+                    props.lines.slice(first, first + 2).map((line, i) => (
                         <div key={first + i} className="music-player__line" data-current={first + i === active}>
                             {line.text}
                         </div>

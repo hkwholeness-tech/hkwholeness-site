@@ -48,7 +48,7 @@
 }
 
 .music-player__lyrics {
-    min-height: 102px;
+    min-height: 68px;
     text-align: center;
 }
 
@@ -58,7 +58,7 @@
     line-height: 34px;
     white-space: nowrap;
     color: #111;
-    opacity: 0.35;
+    opacity: 0.45;
     transition:
         opacity 0.3s ease-in-out,
         font-size 0.3s ease-in-out;
