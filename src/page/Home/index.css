@@ -986,3 +986,8 @@
         width: 200px;
     }
 }
+
+/* 首頁「土」按鈕連圖內文字縮小 10%（內聯網不受影響） */
+.home-page:not(.intranet-home) .home-element--earth .home-element__stone {
+    scale: 0.9;
+}
