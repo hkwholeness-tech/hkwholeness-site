@@ -47,40 +47,26 @@
     opacity: 1;
 }
 
+.music-player__lyrics {
+    min-height: 102px;
+    text-align: center;
+}
+
 .music-player__line {
     font-family: "LXGW WenKai TC", "DFKai-SB", serif;
-    font-size: 20px;
-    font-weight: 700;
+    font-size: 18px;
+    line-height: 34px;
     white-space: nowrap;
     color: #111;
-    opacity: 0;
+    opacity: 0.35;
+    transition:
+        opacity 0.3s ease-in-out,
+        font-size 0.3s ease-in-out;
 }
 
-.music-player__line + .music-player__line {
-    margin-left: 1.2em;
-}
-
-.music-player[data-active="true"] .music-player__line {
-    animation-name: music-player-reveal;
-    animation-timing-function: linear;
-    animation-fill-mode: forwards;
-}
-
-.music-player[data-playing="false"] .music-player__line {
-    animation-play-state: paused;
-}
-
-@keyframes music-player-reveal {
-    0% {
-        opacity: 0;
-    }
-    6% {
-        opacity: 1;
-    }
-    90% {
-        opacity: 1;
-    }
-    100% {
-        opacity: 0;
-    }
+.music-player__line[data-current="true"] {
+    font-size: 24px;
+    font-weight: 700;
+    color: #614d24;
+    opacity: 1;
 }
