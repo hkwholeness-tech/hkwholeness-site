@@ -313,7 +313,7 @@
 }
 
 .home-portrait {
-    pointer-events: none;
+    cursor: pointer;
     position: absolute;
     z-index: 5;
     display: flex;

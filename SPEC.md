@@ -72,7 +72,7 @@
 
 五行轉盤為主要互動：
 
-- 中心為醫師人像（`CenterPortrait`）。
+- 中心為醫師人像（`CenterPortrait`），按下前往職員內聯網 `https://staff.hkwholeness.com/`。
 - 外圈 5 個元素按鈕（`ElementButton`），各據角度：木 0°、火 72°、土 144°、金 216°、水 288°。
 - 每個元素對應路由：
 
