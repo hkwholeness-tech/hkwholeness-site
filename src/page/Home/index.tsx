@@ -1,4 +1,5 @@
 import React from "react";
+import {flushSync} from "react-dom";
 import {useNavigate} from "react-router";
 import CycloneDesktopImage from "./asset/cyclone-desktop.webp";
 import CycloneMobileImage from "./asset/cyclone-mobile.webp";
@@ -12,7 +13,7 @@ import {useBackgroundMusic} from "./hook/useBackgroundMusic";
 import {useFiveElementsWheel} from "./hook/useFiveElementsWheel";
 import type {CycloneCssVars, FiveElement} from "./type";
 import {NavBar} from "../../component/SiteLayout/NavBar";
-import {PinDialog} from "../../component/PinPad/PinDialog";
+import {PinPad} from "../../component/PinPad";
 import {DEMO_PIN, PIN_STORAGE_KEY} from "../Intranet/constant";
 import "./index.css";
 
@@ -21,7 +22,11 @@ export const HomePage = () => {
     const {rotation, glowingId, selectElement, handleSpinEnd} = useFiveElementsWheel();
     const [isPinOpen, setIsPinOpen] = React.useState(false);
     const navigate = useNavigate();
-    const openPin = React.useCallback(() => setIsPinOpen(true), []);
+    // 在點擊事件內同步聚焦，手機才會直接彈出鍵盤
+    const openPin = React.useCallback(() => {
+        flushSync(() => setIsPinOpen(true));
+        document.querySelector<HTMLInputElement>(".home-wheel__below input")?.focus();
+    }, []);
     const enterIntranet = () => {
         window.sessionStorage.setItem(PIN_STORAGE_KEY, "1");
         navigate("/intranet");
@@ -45,12 +50,11 @@ export const HomePage = () => {
                         <DesktopLyricsPanel isPlaying={isPlaying} lyricsActive={lyricsActive} onToggle={toggle} />
                         <VerticalTitle />
                         <MobileTopBar isPlaying={isPlaying} lyricsActive={lyricsActive} onToggle={toggle} />
-                        <FiveElementsWheel rotation={rotation} glowingId={glowingId} onSelect={onSelectElement} onSpinEnd={handleSpinEnd} onCenterClick={openPin} />
+                        <FiveElementsWheel rotation={rotation} glowingId={glowingId} onSelect={onSelectElement} onSpinEnd={handleSpinEnd} onCenterClick={openPin} belowCenter={isPinOpen && <PinPad compact expected={DEMO_PIN} onSuccess={enterIntranet} onDismiss={() => setIsPinOpen(false)} />} />
                         <BottomInfoBar />
                     </div>
                 </main>
             </div>
-            {isPinOpen && <PinDialog expected={DEMO_PIN} onSuccess={enterIntranet} onClose={() => setIsPinOpen(false)} />}
             <audio ref={audioRef} src={MusicAsset} preload="auto" />
         </div>
     );

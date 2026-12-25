@@ -962,3 +962,27 @@
         bottom: auto;
     }
 }
+
+/* 密碼格：照片正下方，寬度等於照片 */
+.home-wheel__below {
+    position: absolute;
+    z-index: 20;
+    top: calc(50% + 14.0625% + 4px);
+    left: 50%;
+    width: 28.125%;
+    transform: translateX(-50%);
+}
+
+@media (min-width: 851px) {
+    .home-wheel__below {
+        top: calc(50% + 94px);
+        width: 180px;
+    }
+}
+
+@media (min-width: 993px) {
+    .home-wheel__below {
+        top: calc(50% + 104px);
+        width: 200px;
+    }
+}
