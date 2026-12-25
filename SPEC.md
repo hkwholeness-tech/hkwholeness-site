@@ -106,7 +106,7 @@
 
 - 桌面：`VerticalTitle`（直式標題）、`DesktopLyricsPanel`。
 - 手機：`MobileTopBar`（標題 + 歌詞 + 播放鍵）。
-- 頁首：標誌靠左、電話靠右；「聆聽」與 WhatsApp 預約按鈕（`BookingButton`）左右對稱、跟頁面捲動；地址（`LocationLine`）在漩渦圖下方，無底框、黑字白光邊。
+- 頁首：標誌靠左、電話靠右；「聆聽」與 WhatsApp 預約按鈕（`BookingButton`）左右對稱、跟頁面捲動；地址與電話同在頁首（`HeaderContact`）：寬螢幕一行，窄螢幕靠右分行。
 
 ### 4.2 治療理論 `/theory`
 

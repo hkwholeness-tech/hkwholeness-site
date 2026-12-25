@@ -795,18 +795,74 @@
     scale: 0.9;
 }
 
-/* 首頁頁首：標誌靠左、電話靠右 */
-.home-page .site-nav__inner {
+/* 首頁頁首：標誌靠左；地址、電話在同一欄 */
+.home-page:not(.intranet-home) .site-nav__inner {
     justify-content: space-between;
+    gap: 8px;
+    padding: 6px 8px;
 }
 
-.home-phone {
+.home-page:not(.intranet-home) .site-nav__logo {
+    width: clamp(108px, 32vw, 180px);
+}
+
+/* 窄螢幕：靠右三行（電話在上、地址兩行） */
+.home-contact {
+    display: flex;
+    min-width: 0;
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    gap: 2px;
     color: #2c251e;
     font-family: "LXGW WenKai TC", "DFKai-SB", serif;
-    font-size: clamp(15px, 4.2vw, 20px);
     font-weight: 700;
+    text-align: right;
+}
+
+.home-contact__address {
+    font-size: clamp(11.5px, 3.3vw, 17px);
+    font-style: normal;
+    line-height: 1.45;
+}
+
+.home-contact__address span {
+    display: block;
+    white-space: nowrap;
+}
+
+.home-contact__phone {
+    color: inherit;
+    font-size: clamp(16px, 4.8vw, 22px);
     text-decoration: none;
     white-space: nowrap;
+}
+
+/* 寬螢幕：一行，地址置中、電話靠右 */
+@media (min-width: 851px) {
+    .home-page:not(.intranet-home) .site-nav__inner {
+        padding: 10px 24px;
+    }
+
+    .home-contact {
+        flex: 1;
+        flex-direction: row;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .home-contact__address {
+        flex: 1;
+        font-size: clamp(15px, 1.6vw, 19px);
+        text-align: center;
+    }
+
+    .home-contact__address span {
+        display: inline;
+    }
+
+    .home-contact__phone {
+        font-size: 22px;
+    }
 }
 
 /* 預約按鈕：與「聆聽」左右對稱、跟頁面捲動 */
@@ -853,26 +909,6 @@
     .home-booking:hover .home-booking__img--idle {
         opacity: 0;
     }
-}
-
-/* 地址：漩渦圖下方，無底框，黑字白光邊 */
-.home-location {
-    margin: 0;
-    padding: 12px 8px 90px;
-    color: #111;
-    font-family: "LXGW WenKai TC", "DFKai-SB", serif;
-    font-size: clamp(14px, 4.2vw, 22px);
-    font-weight: 700;
-    line-height: 1.6;
-    text-align: center;
-    paint-order: stroke fill;
-    -webkit-text-stroke: 4px #fff;
-    text-shadow:
-        0 0 2px #fff,
-        0 0 3px #fff,
-        0 0 5px #fff,
-        0 0 8px #fff,
-        0 0 12px #fff;
 }
 
 @media (max-width: 850px) {
@@ -939,10 +975,6 @@
     .home-title {
         top: 60%;
         right: 40px;
-    }
-
-    .home-location {
-        padding-bottom: 40px;
     }
 }
 

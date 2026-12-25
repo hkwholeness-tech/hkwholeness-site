@@ -7,13 +7,12 @@ import MusicAsset from "./asset/music.mp3";
 import {BookingButton} from "./component/BookingButton";
 import {DesktopLyricsPanel} from "./component/DesktopLyricsPanel";
 import {FiveElementsWheel} from "./component/FiveElementsWheel";
-import {LocationLine} from "./component/LocationLine";
+import {HeaderContact} from "./component/HeaderContact";
 import {MobileTopBar} from "./component/MobileTopBar";
 import {VerticalTitle} from "./component/VerticalTitle";
 import {useBackgroundMusic} from "./hook/useBackgroundMusic";
 import {useFiveElementsWheel} from "./hook/useFiveElementsWheel";
 import type {CycloneCssVars, FiveElement} from "./type";
-import {PHONE_LINE, PHONE_URL} from "./constant";
 import {NavBar} from "../../component/SiteLayout/NavBar";
 import {PinPad} from "../../component/PinPad";
 import {login} from "../Intranet/api";
@@ -42,13 +41,7 @@ export const HomePage = () => {
 
     return (
         <div className="home-page">
-            <NavBar
-                aside={
-                    <a href={PHONE_URL} className="home-phone">
-                        {PHONE_LINE}
-                    </a>
-                }
-            />
+            <NavBar aside={<HeaderContact />} />
             <div className="home-page__shell">
                 <main className="home-page__main">
                     <div className="home-page__card" style={cycloneStyle}>
@@ -58,7 +51,6 @@ export const HomePage = () => {
                         <FiveElementsWheel rotation={rotation} glowingId={glowingId} onSelect={onSelectElement} onSpinEnd={handleSpinEnd} onCenterClick={openPin} belowCenter={isPinOpen && <PinPad compact onSubmit={login} onSuccess={enterIntranet} onDismiss={() => setIsPinOpen(false)} />} />
                         <BookingButton variant="desktop" />
                     </div>
-                    <LocationLine />
                 </main>
             </div>
             <audio ref={audioRef} src={MusicAsset} preload="auto" />
