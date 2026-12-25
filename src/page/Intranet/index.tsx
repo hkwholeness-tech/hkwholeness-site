@@ -7,7 +7,8 @@ import CycloneDesktopImage from "../Home/asset/cyclone-desktop.webp";
 import CycloneMobileImage from "../Home/asset/cyclone-mobile.webp";
 import {useFiveElementsWheel} from "../Home/hook/useFiveElementsWheel";
 import type {CycloneCssVars, ElementId} from "../Home/type";
-import {DEMO_PIN, DOCTOR_SECTION, INTRANET_ELEMENTS, INTRANET_TITLE, PIN_STORAGE_KEY, SECTIONS} from "./constant";
+import {login, SERVER} from "./api";
+import {DOCTOR_SECTION, INTRANET_ELEMENTS, INTRANET_TITLE, PIN_STORAGE_KEY, SECTIONS, SESSION_STORAGE_KEY, type Section} from "./constant";
 import "../Home/index.css";
 import "./index.css";
 
@@ -25,10 +26,7 @@ const IntranetHeader = () => {
 export const IntranetLayout = () => {
     const [unlocked, setUnlocked] = React.useState(() => window.sessionStorage.getItem(PIN_STORAGE_KEY) === "1");
 
-    const unlock = () => {
-        window.sessionStorage.setItem(PIN_STORAGE_KEY, "1");
-        setUnlocked(true);
-    };
+    const unlock = () => setUnlocked(true);
 
     if (unlocked) {
         return <Outlet />;
@@ -39,7 +37,7 @@ export const IntranetLayout = () => {
             <IntranetHeader />
             <main className="intranet__main">
                 <h1 className="intranet__title">{INTRANET_TITLE}</h1>
-                <PinPad expected={DEMO_PIN} onSuccess={unlock} />
+                <PinPad onSubmit={login} onSuccess={unlock} />
             </main>
         </div>
     );
@@ -78,6 +76,44 @@ export const IntranetHome = () => {
     );
 };
 
+const ItemCard = ({item}: {item: Section["items"][number]}) => {
+    const session = window.sessionStorage.getItem(SESSION_STORAGE_KEY);
+    const content = (
+        <>
+            <span className="intranet__name">{item.name}</span>
+            <span className="intranet__note">{item.note}</span>
+        </>
+    );
+
+    if (item.href) {
+        return (
+            <a className="intranet__card" href={item.href} target="_blank" rel="noreferrer">
+                {content}
+                <span className="intranet__status">打開 ›</span>
+            </a>
+        );
+    }
+
+    if (item.tool && session) {
+        return (
+            <form method="post" action={`${SERVER}/s/go/${item.tool}`}>
+                <input type="hidden" name="session" value={session} />
+                <button type="submit" className="intranet__card">
+                    {content}
+                    <span className="intranet__status">打開 ›</span>
+                </button>
+            </form>
+        );
+    }
+
+    return (
+        <div className="intranet__card">
+            {content}
+            <span className="intranet__status">{item.tool ? "需用個人密碼" : "接駁中"}</span>
+        </div>
+    );
+};
+
 export const IntranetSection = () => {
     const {section} = useParams();
     const content = section === "doctor" ? DOCTOR_SECTION : SECTIONS[section as ElementId];
@@ -89,10 +125,8 @@ export const IntranetSection = () => {
                 <h1 className="intranet__title">{content?.title ?? "找不到這一頁"}</h1>
                 <ul className="intranet__list">
                     {content?.items.map(item => (
-                        <li key={item.name} className="intranet__card">
-                            <span className="intranet__name">{item.name}</span>
-                            <span className="intranet__note">{item.note}</span>
-                            <span className="intranet__status">接駁中</span>
+                        <li key={item.name}>
+                            <ItemCard item={item} />
                         </li>
                     ))}
                 </ul>

@@ -115,3 +115,13 @@
         font-size: 12px;
     }
 }
+
+a.intranet__card,
+button.intranet__card {
+    width: 100%;
+    box-sizing: border-box;
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}

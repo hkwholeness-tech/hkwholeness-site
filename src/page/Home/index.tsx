@@ -14,7 +14,7 @@ import {useFiveElementsWheel} from "./hook/useFiveElementsWheel";
 import type {CycloneCssVars, FiveElement} from "./type";
 import {NavBar} from "../../component/SiteLayout/NavBar";
 import {PinPad} from "../../component/PinPad";
-import {DEMO_PIN, PIN_STORAGE_KEY} from "../Intranet/constant";
+import {login} from "../Intranet/api";
 import "./index.css";
 
 export const HomePage = () => {
@@ -27,10 +27,7 @@ export const HomePage = () => {
         flushSync(() => setIsPinOpen(true));
         document.querySelector<HTMLInputElement>(".home-wheel__below input")?.focus();
     }, []);
-    const enterIntranet = () => {
-        window.sessionStorage.setItem(PIN_STORAGE_KEY, "1");
-        navigate("/intranet");
-    };
+    const enterIntranet = () => navigate("/intranet");
     const cycloneStyle: CycloneCssVars = {
         "--cyclone-desktop": `url("${CycloneDesktopImage}")`,
         "--cyclone-mobile": `url("${CycloneMobileImage}")`,
@@ -50,7 +47,7 @@ export const HomePage = () => {
                         <DesktopLyricsPanel isPlaying={isPlaying} lyricsActive={lyricsActive} onToggle={toggle} />
                         <VerticalTitle />
                         <MobileTopBar isPlaying={isPlaying} lyricsActive={lyricsActive} onToggle={toggle} />
-                        <FiveElementsWheel rotation={rotation} glowingId={glowingId} onSelect={onSelectElement} onSpinEnd={handleSpinEnd} onCenterClick={openPin} belowCenter={isPinOpen && <PinPad compact expected={DEMO_PIN} onSuccess={enterIntranet} onDismiss={() => setIsPinOpen(false)} />} />
+                        <FiveElementsWheel rotation={rotation} glowingId={glowingId} onSelect={onSelectElement} onSpinEnd={handleSpinEnd} onCenterClick={openPin} belowCenter={isPinOpen && <PinPad compact onSubmit={login} onSuccess={enterIntranet} onDismiss={() => setIsPinOpen(false)} />} />
                         <BottomInfoBar />
                     </div>
                 </main>

@@ -233,3 +233,5 @@ hkwholeness-site/
 - `legacy/` 保留作內容與設計對照，不參與建置。
 - 若內容量增長，可考慮將各頁 `constant.ts` 抽為結構化內容資料或接入 CMS。
 - 目前無自動化測試；新增功能時以 `pnpm build`（含 `tsc`）與 `pnpm lint:tw` 作最低驗證。
+
+內聯網密碼由 `https://staff.hkwholeness.com/s/login` 核對（`src/page/Intranet/api.ts`）；項目按鈕 POST 到 `/s/go/<工具>` 打開診所系統頁面，查日曆直接開 Google Calendar。`000000` 只進示範版面。
