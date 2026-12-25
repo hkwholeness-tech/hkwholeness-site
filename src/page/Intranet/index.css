@@ -96,13 +96,14 @@
     right: 12px;
     z-index: 50;
     transform: translateY(-50%);
-    padding: 8px 14px;
+    padding: 7.2px 14px;
     border: 1px solid rgba(97, 77, 36, 0.3);
     border-radius: 20px;
     background: rgba(255, 255, 255, 0.75);
     color: #614d24;
     font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
-    font-size: 13.5px;
+    font-size: 12.15px;
+    line-height: 1.33;
     font-weight: bold;
     white-space: nowrap;
     text-decoration: none;
@@ -111,7 +112,7 @@
 @media (max-width: 440px) {
     .intranet-header__home {
         right: 6px;
-        padding: 6px 8px;
-        font-size: 12px;
+        padding: 5.4px 8px;
+        font-size: 10.8px;
     }
 }
