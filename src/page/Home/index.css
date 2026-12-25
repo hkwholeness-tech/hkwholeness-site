@@ -991,3 +991,32 @@
 .home-page:not(.intranet-home) .home-element--earth .home-element__stone {
     scale: 0.9;
 }
+
+/* 手機、平板：預約按鈕放在地址框左方、框外 */
+@media (max-width: 850px) {
+    .home-bottom__group {
+        gap: 8px;
+        padding: 0 4px;
+    }
+
+    .home-appointment {
+        position: relative;
+        bottom: auto;
+        left: 0;
+        transform: none;
+    }
+
+    .home-address {
+        width: auto;
+        min-width: 0;
+        flex: 1;
+        padding: 14px 4px;
+        font-size: clamp(12px, 3.9vw, 18px);
+    }
+}
+
+@media (max-width: 850px) and (hover: hover) and (pointer: fine) {
+    .home-appointment:hover {
+        transform: scale(1.06);
+    }
+}
