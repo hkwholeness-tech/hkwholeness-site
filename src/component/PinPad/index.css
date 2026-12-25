@@ -51,6 +51,7 @@
 }
 
 .pin-dialog {
+    margin: auto;
     border: none;
     border-radius: 16px;
     background: #f5f2eb;
