@@ -12,12 +12,13 @@ interface Props {
     elements?: FiveElement[];
     centerHref?: string;
     centerLabel?: string;
+    onCenterClick?: () => void;
 }
 
 export const FiveElementsWheel = React.memo((props: Props) => {
     return (
         <div className="home-wheel">
-            <CenterPortrait href={props.centerHref} label={props.centerLabel} />
+            <CenterPortrait href={props.centerHref} label={props.centerLabel} onClick={props.onCenterClick} />
             <div className="home-wheel__spin" style={{transform: `rotate(${props.rotation}deg)`}} onTransitionEnd={props.onSpinEnd}>
                 {(props.elements ?? FIVE_ELEMENTS).map(element => (
                     <ElementButton key={element.id} element={element} rotation={props.rotation} isGlowing={props.glowingId === element.id} onSelect={props.onSelect} />

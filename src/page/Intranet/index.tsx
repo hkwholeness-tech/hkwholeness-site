@@ -1,5 +1,6 @@
 import React from "react";
 import {Link, Outlet, useParams} from "react-router";
+import {PinPad} from "../../component/PinPad";
 import {NavBar} from "../../component/SiteLayout/NavBar";
 import {FiveElementsWheel} from "../Home/component/FiveElementsWheel";
 import CycloneDesktopImage from "../Home/asset/cyclone-desktop.webp";
@@ -12,23 +13,10 @@ import "./index.css";
 
 export const IntranetLayout = () => {
     const [unlocked, setUnlocked] = React.useState(() => window.sessionStorage.getItem(PIN_STORAGE_KEY) === "1");
-    const [pin, setPin] = React.useState("");
-    const [error, setError] = React.useState(false);
 
-    const onChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        const value = event.target.value.replace(/\D/g, "").slice(0, 6);
-        setError(false);
-        if (value.length < 6) {
-            setPin(value);
-            return;
-        }
-        if (value === DEMO_PIN) {
-            window.sessionStorage.setItem(PIN_STORAGE_KEY, "1");
-            setUnlocked(true);
-        } else {
-            setPin("");
-            setError(true);
-        }
+    const unlock = () => {
+        window.sessionStorage.setItem(PIN_STORAGE_KEY, "1");
+        setUnlocked(true);
     };
 
     if (unlocked) {
@@ -40,13 +28,7 @@ export const IntranetLayout = () => {
             <NavBar />
             <main className="intranet__main">
                 <h1 className="intranet__title">{INTRANET_TITLE}</h1>
-                <label className="intranet__label" htmlFor="intranet-pin">
-                    請輸入 6 位數字密碼
-                </label>
-                <input id="intranet-pin" className="intranet__pin" type="password" inputMode="numeric" autoComplete="off" autoFocus value={pin} onChange={onChange} />
-                <p className="intranet__error" role="alert">
-                    {error ? "密碼不正確" : ""}
-                </p>
+                <PinPad expected={DEMO_PIN} onSuccess={unlock} />
             </main>
         </div>
     );

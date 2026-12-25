@@ -314,6 +314,8 @@
 
 .home-portrait {
     cursor: pointer;
+    border: none;
+    padding: 0;
     position: absolute;
     z-index: 5;
     display: flex;
