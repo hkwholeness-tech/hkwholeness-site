@@ -25,7 +25,8 @@ export const ADDRESS_LINE_2 = "香港工業中心 A 座 904 室";
 
 export const WHATSAPP_URL = "https://api.whatsapp.com/send?phone=85264999199";
 
-export const PHONE_LINE = "📞 電話：6499 9199";
+export const PHONE_LINE = "📞 6499 9199";
+export const PHONE_URL = "tel:+85264999199";
 
 export const PLAY_SRC = PlayImage;
 export const PLAY_ACTIVE_SRC = PlayActiveImage;
