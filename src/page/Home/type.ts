@@ -14,4 +14,5 @@ export interface FiveElement {
     label: string;
     darkSrc: string;
     activeSrc: string;
+    caption?: string;
 }

@@ -1,0 +1,109 @@
+.intranet {
+    min-height: 100dvh;
+    background: #f5f2eb;
+    font-family: "LXGW WenKai TC", "DFKai-SB", serif;
+    color: #3d2a14;
+}
+
+.intranet__main {
+    box-sizing: border-box;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.intranet__title {
+    margin: 0 0 24px;
+    font-size: 24px;
+    color: #614d24;
+}
+
+.intranet__label {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.intranet__pin {
+    box-sizing: border-box;
+    width: 220px;
+    padding: 12px;
+    border: 1px solid rgba(97, 77, 36, 0.3);
+    border-radius: 12px;
+    background: #fffdfa;
+    font-size: 28px;
+    letter-spacing: 10px;
+    text-align: center;
+}
+
+.intranet__error {
+    min-height: 24px;
+    color: #b3261e;
+}
+
+.intranet__list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0 0 24px;
+    padding: 0;
+    list-style: none;
+}
+
+.intranet__card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 12px;
+    padding: 16px 18px;
+    border: 1px solid rgba(218, 208, 192, 0.9);
+    border-radius: 12px;
+    background: rgba(255, 253, 250, 0.92);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    text-align: left;
+}
+
+.intranet__name {
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.intranet__note {
+    grid-column: 1;
+    font-size: 14px;
+    color: #6b5b45;
+}
+
+.intranet__status {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    font-size: 13px;
+    color: #8c733e;
+}
+
+.intranet__back {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 1px solid rgba(97, 77, 36, 0.3);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.75);
+    color: #614d24;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* 石頭圖片本身印有官網欄目名稱，用內聯網分類名稱蓋住 */
+.intranet-home .home-element__caption {
+    position: absolute;
+    bottom: 9%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0 8px;
+    border-radius: 10px;
+    background: #2b2b2b;
+    color: #fff;
+    font-family: "LXGW WenKai TC", "DFKai-SB", serif;
+    font-size: clamp(10px, 3vw, 20px);
+    font-weight: 700;
+    white-space: nowrap;
+}

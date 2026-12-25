@@ -5,6 +5,7 @@ import {SiteLayout} from "./component/SiteLayout";
 import {CharityPage} from "./page/Charity";
 import {ContactPage} from "./page/Contact";
 import {HomePage} from "./page/Home";
+import {IntranetHome, IntranetLayout, IntranetSection} from "./page/Intranet";
 import {PricingPage} from "./page/Pricing";
 import {SpiritPage} from "./page/Spirit";
 import {TheoryPage} from "./page/Theory";
@@ -15,6 +16,14 @@ export const routes: RouteObject[] = [
         Component: RootLayout,
         children: [
             {index: true, Component: HomePage},
+            {
+                path: "intranet",
+                Component: IntranetLayout,
+                children: [
+                    {index: true, Component: IntranetHome},
+                    {path: ":section", Component: IntranetSection},
+                ],
+            },
             {
                 Component: SiteLayout,
                 children: [

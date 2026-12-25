@@ -22,6 +22,7 @@ export const ElementButton = React.memo((props: Props) => {
                 <div className={classNames("home-element__stone", {"is-glowing": props.isGlowing})}>
                     <img src={props.element.darkSrc} className="home-element__img home-element__img--dark" alt={`${props.element.label}-暗`} />
                     <img src={props.element.activeSrc} className="home-element__img home-element__img--active" alt={`${props.element.label}-金`} />
+                    {props.element.caption && <span className="home-element__caption">{props.element.caption}</span>}
                 </div>
             </div>
         </button>

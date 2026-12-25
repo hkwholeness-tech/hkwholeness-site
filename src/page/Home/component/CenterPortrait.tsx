@@ -1,10 +1,16 @@
 import React from "react";
+import {Link} from "react-router";
 import {DOCTOR_SRC} from "../constant";
 
-export const CenterPortrait = React.memo(() => {
+interface Props {
+    href?: string;
+    label?: string;
+}
+
+export const CenterPortrait = React.memo(({href = "/intranet", label = "職員內聯網"}: Props) => {
     return (
-        <a className="home-portrait" href="https://staff.hkwholeness.com/" aria-label="職員內聯網" title="職員內聯網">
+        <Link className="home-portrait" to={href} aria-label={label} title={label}>
             <img src={DOCTOR_SRC} alt="能量破局師傅樣" className="home-portrait__img" />
-        </a>
+        </Link>
     );
 });
