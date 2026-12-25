@@ -11,6 +11,17 @@ import {DEMO_PIN, DOCTOR_SECTION, INTRANET_ELEMENTS, INTRANET_TITLE, PIN_STORAGE
 import "../Home/index.css";
 import "./index.css";
 
+const IntranetHeader = () => {
+    return (
+        <div className="intranet-header">
+            <NavBar />
+            <Link to="/" className="intranet-header__home">
+                🏠 返回主頁
+            </Link>
+        </div>
+    );
+};
+
 export const IntranetLayout = () => {
     const [unlocked, setUnlocked] = React.useState(() => window.sessionStorage.getItem(PIN_STORAGE_KEY) === "1");
 
@@ -25,7 +36,7 @@ export const IntranetLayout = () => {
 
     return (
         <div className="intranet">
-            <NavBar />
+            <IntranetHeader />
             <main className="intranet__main">
                 <h1 className="intranet__title">{INTRANET_TITLE}</h1>
                 <PinPad expected={DEMO_PIN} onSuccess={unlock} />
@@ -43,7 +54,7 @@ export const IntranetHome = () => {
 
     return (
         <div className="home-page intranet-home">
-            <NavBar />
+            <IntranetHeader />
             <div className="home-page__shell">
                 <main className="home-page__main">
                     <div className="home-page__card" style={cycloneStyle}>
@@ -73,7 +84,7 @@ export const IntranetSection = () => {
 
     return (
         <div className="intranet">
-            <NavBar />
+            <IntranetHeader />
             <main className="intranet__main">
                 <h1 className="intranet__title">{content?.title ?? "找不到這一頁"}</h1>
                 <ul className="intranet__list">
