@@ -34,8 +34,8 @@ export const MusicPlayer = (props: Props) => {
 
         const unlock = (event: Event) => {
             removeUnlock();
-            // 點在播放鍵上交給 toggle，避免同一下先播後停
-            if (!rootRef.current?.contains(event.target as Node)) {
+            // 點在播放鍵上交給 toggle，避免同一下先播後停；點影片則不播音樂
+            if (!rootRef.current?.contains(event.target as Node) && !(event.target instanceof HTMLVideoElement)) {
                 audio.play().catch(() => setIsPlaying(false));
             }
         };
@@ -62,14 +62,25 @@ export const MusicPlayer = (props: Props) => {
         };
         window.addEventListener("blur", pauseForVideo);
 
+        // 頁內影片開始播放時同樣停音樂（play 事件不冒泡，要用 capture）
+        const pauseForLocalVideo = (event: Event) => {
+            if (event.target instanceof HTMLVideoElement) {
+                removeUnlock();
+                audio.pause();
+            }
+        };
+        document.addEventListener("play", pauseForLocalVideo, true);
+
         return () => {
             isMounted = false;
             window.removeEventListener("blur", pauseForVideo);
+            document.removeEventListener("play", pauseForLocalVideo, true);
             removeUnlock();
         };
     }, []);
 
     const onPlay = () => {
+        document.querySelectorAll("video").forEach(video => video.pause());
         setIsPlaying(true);
         setCurrentTime(audioRef.current?.currentTime ?? 0);
     };

@@ -1,6 +1,8 @@
 import React from "react";
 import {Link} from "react-router";
-import {CLINIC_MAP_SRC, CLINIC_SESSIONS, CLINIC_VIDEOS, TEACHING_CARDS, TIANYI_IMAGE_SRC, TIANYI_ROWS, WATERMARK_SRC} from "./constant";
+import {MusicPlayer} from "../../component/MusicPlayer";
+import MusicAsset from "./asset/needle-follows-mind.m4a";
+import {CHARITY_LYRICS, CLINIC_MAP_SRC, CLINIC_SESSIONS, CLINIC_VIDEOS, TEACHING_CARDS, TIANYI_IMAGE_SRC, TIANYI_ROWS, WATERMARK_SRC} from "./constant";
 import type {CharityCssVars, RichSegment} from "./type";
 import "./index.css";
 
@@ -22,6 +24,8 @@ export const CharityPage = () => {
                     <h1 className="charity-page__title">臨床教學與慈善施醫</h1>
                     <div className="charity-page__subtitle">水之潤物 ｜ 上善若水・技術傳承・慈悲濟世</div>
                 </div>
+
+                <MusicPlayer src={MusicAsset} lines={CHARITY_LYRICS} />
 
                 <div className="charity-page__intro">
                     「水善利萬物而不爭。」水象徵著智慧的傳承與無私的滋養。我們致力於將傳統氣針與自然醫學技術推廣傳承，於工聯會及明愛等機構開班教學；同時秉持醫者仁心，推行街頭義診與天醫濟世計畫，回饋社會有需要的大眾。

@@ -99,7 +99,7 @@
 - `<audio>`（`Home/index.tsx` 的 `music.mp3`）無 `loop`：每輪只播一次。
 - 播完觸發 `ended`，將 `isPlaying` 設為 `false`，聆聽按鈕回到 idle。
 - 再次 `play()` 時若 `audio.ended`，先將 `currentTime` 歸零再播。
-- 點擊任一元素導航前 `fadeOut(1000ms)` 淡出；離開首頁時 pause。`/theory`、`/spirit`、`/contact`、`/pricing` 有自己的聆聽鍵（見 4.2）；`/charity` 暫未有音樂。
+- 點擊任一元素導航前 `fadeOut(1000ms)` 淡出；離開首頁時 pause。`/theory`、`/spirit`、`/contact`、`/pricing` 有自己的聆聽鍵（見 4.2）；`/charity` 同樣有聆聽鍵。
 - 播放時重啟歌詞動畫（雙行歌詞）。
 
 **版面**
@@ -148,6 +148,7 @@
 2. **街頭公開義診**：服務時間（逢星期日 12:00 起）、地點、檢查全免、首針免費其後每針 $100；現場位置地圖、近期場次相片（`CLINIC_SESSIONS`）、精華影片（`CLINIC_VIDEOS`，本地 mp4）。
 3. **天醫濟世計畫**：`TIANYI_ROWS`（檢查 $0、氣針 $500）與預約須知。
 
+- 「聆聽」鍵與逐句歌詞同 4.2，音樂 `Charity/asset/needle-follows-mind.m4a`（約 1 分 59 秒），歌詞時間在 `Charity/constant.ts`；頁內影片開始播放時音樂會暫停，音樂開始播放時影片會暫停。
 - 以「水」圖作浮水印。
 
 ## 5. 共用元件規格

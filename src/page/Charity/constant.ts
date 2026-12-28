@@ -13,6 +13,7 @@ import TeachingCaritasImage from "./asset/teaching-caritas.webp";
 import TeachingUnionImage from "./asset/teaching-union.webp";
 import TianyiImage from "./asset/tianyi-illustration.webp";
 import WaterImage from "./asset/water.webp";
+import {CHORUS, VERSE, timed} from "../../component/MusicPlayer/lyrics";
 import type {ClinicSession, TeachingCard, TianyiRow} from "./type";
 
 export const WATERMARK_SRC = WaterImage;
@@ -96,4 +97,12 @@ export const TIANYI_IMAGE_SRC = TianyiImage;
 export const TIANYI_ROWS: TianyiRow[] = [
     {item: "檢查費", fee: "$0", note: "僅提供目測經絡堵塞檢查"},
     {item: "氣針治療", fee: "$500", note: "首針免費，其後每針 $100（基本療程：6 針起）"},
+];
+
+// 時間（秒）對應 needle-follows-mind.m4a，換音樂時要重新對時
+export const CHARITY_LYRICS = [
+    ...timed(VERSE, [12.2, 19.3, 26.5, 32.8]),
+    ...timed(CHORUS, [38.4, 41.9, 45.0, 48.7]),
+    ...timed(CHORUS, [64.1, 67.4, 70.3, 74.2]),
+    ...timed(CHORUS, [83.3, 86.4, 89.4, 94.2]),
 ];
