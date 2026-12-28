@@ -2,7 +2,6 @@ import React from "react";
 import PlayActiveImage from "./asset/play-active.webp";
 import PlayImage from "./asset/play.webp";
 import ShuffleActiveImage from "./asset/label-shuffle-active.webp";
-import ShuffleImage from "./asset/label-shuffle.webp";
 import "./index.css";
 
 interface Track {
@@ -30,6 +29,11 @@ export const MusicPlayer = (props: Props) => {
     const [trackIndex, setTrackIndex] = React.useState<number | null>(null);
     const queueRef = React.useRef<number[]>([]);
     const removeUnlockRef = React.useRef(() => {});
+    // 「隨聽」鍵平時隱藏，滑鼠移到或手指點到石面才顯示
+    const [isShuffleShown, setIsShuffleShown] = React.useState(false);
+    const shuffleRef = React.useRef<HTMLButtonElement>(null);
+    // 觸控時第一下只顯示，第二下才算點選
+    const revealOnlyRef = React.useRef(false);
     const track = trackIndex === null ? undefined : props.playlist?.[trackIndex];
     const lines = track?.lines ?? props.lines;
 
@@ -87,6 +91,37 @@ export const MusicPlayer = (props: Props) => {
         setIsPlaying(false);
         setCurrentTime(null);
     };
+
+    const onShufflePointerDown = (event: React.PointerEvent) => {
+        revealOnlyRef.current = event.pointerType !== "mouse" && !isShuffleShown;
+    };
+
+    const onShuffleClick = (event: React.MouseEvent) => {
+        if (revealOnlyRef.current) {
+            revealOnlyRef.current = false;
+            setIsShuffleShown(true);
+            return;
+        }
+        toggleShuffle();
+        // 觸控點選後收起；滑鼠仍停在石面上就照樣顯示
+        if (!event.currentTarget.matches(":hover") || window.matchMedia("(hover: none)").matches) {
+            setIsShuffleShown(false);
+        }
+    };
+
+    // 點到別處就收起
+    React.useEffect(() => {
+        if (!isShuffleShown) {
+            return;
+        }
+        const hide = (event: PointerEvent) => {
+            if (!shuffleRef.current?.contains(event.target as Node)) {
+                setIsShuffleShown(false);
+            }
+        };
+        document.addEventListener("pointerdown", hide);
+        return () => document.removeEventListener("pointerdown", hide);
+    }, [isShuffleShown]);
 
     React.useEffect(() => {
         const audio = audioRef.current;
@@ -163,33 +198,40 @@ export const MusicPlayer = (props: Props) => {
     const first = active === null ? 0 : Math.max(active - (active % 4), 0);
 
     return (
-        <>
-            {props.playlist && (
-                <div className="music-player music-player--shuffle" data-playing={trackIndex !== null}>
-                    <button type="button" className="music-player__button" title="隨機連續播放" aria-label="隨聽" aria-pressed={trackIndex !== null} onClick={toggleShuffle}>
-                        <img src={ShuffleImage} className="music-player__img music-player__img--idle" alt="" />
-                        <img src={ShuffleActiveImage} className="music-player__img music-player__img--glow" alt="" />
+        <div ref={rootRef} className="music-player" data-playing={isPlaying}>
+            <button type="button" className="music-player__button" title="點擊切換播放/暫停" aria-label={track?.name ?? "聆聽"} aria-pressed={isPlaying} onClick={toggle}>
+                <img src={track?.image ?? PlayImage} className="music-player__img music-player__img--idle" alt="" />
+                <img src={track?.activeImage ?? PlayActiveImage} className="music-player__img music-player__img--glow" alt="" />
+            </button>
+            <div className="music-player__lyrics">
+                {[first, first + 2]
+                    .filter(start => start < lines.length)
+                    .map(start => (
+                        <div key={start} className="music-player__line">
+                            {lines.slice(start, start + 2).map((line, i) => (
+                                <span key={start + i}>{line.text}</span>
+                            ))}
+                        </div>
+                    ))}
+                {props.playlist && (
+                    <button
+                        ref={shuffleRef}
+                        type="button"
+                        className="music-player__shuffle"
+                        data-show={isShuffleShown}
+                        title="隨機連續播放"
+                        aria-label="隨聽"
+                        aria-pressed={trackIndex !== null}
+                        onPointerEnter={event => event.pointerType === "mouse" && setIsShuffleShown(true)}
+                        onPointerLeave={event => event.pointerType === "mouse" && setIsShuffleShown(false)}
+                        onPointerDown={onShufflePointerDown}
+                        onClick={onShuffleClick}
+                    >
+                        <img src={ShuffleActiveImage} className="music-player__img" alt="" />
                     </button>
-                </div>
-            )}
-            <div ref={rootRef} className="music-player" data-playing={isPlaying}>
-                <button type="button" className="music-player__button" title="點擊切換播放/暫停" aria-label={track?.name ?? "聆聽"} aria-pressed={isPlaying} onClick={toggle}>
-                    <img src={track?.image ?? PlayImage} className="music-player__img music-player__img--idle" alt="" />
-                    <img src={track?.activeImage ?? PlayActiveImage} className="music-player__img music-player__img--glow" alt="" />
-                </button>
-                <div className="music-player__lyrics">
-                    {[first, first + 2]
-                        .filter(start => start < lines.length)
-                        .map(start => (
-                            <div key={start} className="music-player__line">
-                                {lines.slice(start, start + 2).map((line, i) => (
-                                    <span key={start + i}>{line.text}</span>
-                                ))}
-                            </div>
-                        ))}
-                </div>
-                <audio ref={audioRef} src={props.src} preload="metadata" onPlay={onPlay} onTimeUpdate={event => !event.currentTarget.ended && currentTime !== null && setCurrentTime(event.currentTarget.currentTime)} onPause={() => setIsPlaying(false)} onEnded={onEnded} />
+                )}
             </div>
-        </>
+            <audio ref={audioRef} src={props.src} preload="metadata" onPlay={onPlay} onTimeUpdate={event => !event.currentTarget.ended && currentTime !== null && setCurrentTime(event.currentTarget.currentTime)} onPause={() => setIsPlaying(false)} onEnded={onEnded} />
+        </div>
     );
 };
