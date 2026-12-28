@@ -47,6 +47,13 @@
     opacity: 1;
 }
 
+.music-player__lyrics {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 128px;
+}
+
 .music-player__line {
     font-family: "LXGW WenKai TC", "DFKai-SB", serif;
     font-size: 20px;
@@ -61,7 +68,7 @@
         0 0 25px rgba(255, 255, 255, 0.8);
 }
 
-.music-player__line + .music-player__line {
+.music-player__line:nth-child(even) {
     margin-left: 1.2em;
 }
 
@@ -69,6 +76,10 @@
     .music-player__button {
         width: 72px;
         height: 72px;
+    }
+
+    .music-player__lyrics {
+        min-height: 103px;
     }
 
     .music-player__line {

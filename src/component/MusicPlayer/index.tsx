@@ -79,9 +79,9 @@ export const MusicPlayer = (props: Props) => {
         setCurrentTime(null);
     };
 
-    // 兩句一組顯示，唱到下一組才跳；未播放和前奏時顯示第一組
+    // 四句一組顯示，唱到下一組才跳；未播放和前奏時顯示第一組
     const active = currentTime === null ? null : props.lines.filter(line => line.time <= currentTime).length - 1;
-    const first = active === null ? 0 : Math.max(active - (active % 2), 0);
+    const first = active === null ? 0 : Math.max(active - (active % 4), 0);
 
     return (
         <div ref={rootRef} className="music-player" data-playing={isPlaying}>
@@ -90,7 +90,7 @@ export const MusicPlayer = (props: Props) => {
                 <img src={PlayActiveImage} className="music-player__img music-player__img--glow" alt="" />
             </button>
             <div className="music-player__lyrics">
-                {props.lines.slice(first, first + 2).map((line, i) => (
+                {props.lines.slice(first, first + 4).map((line, i) => (
                     <div key={first + i} className="music-player__line">
                         {line.text}
                     </div>
