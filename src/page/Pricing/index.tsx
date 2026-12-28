@@ -1,6 +1,8 @@
 import React from "react";
 import {Link} from "react-router";
-import {CERTIFICATES, CERTIFICATE_IMAGES, ILLUSTRATION_SRC, PRICE_ROWS, WATERMARK_SRC} from "./constant";
+import MusicAsset from "./asset/fingertip-falling-needle.m4a";
+import {MusicPlayer} from "../../component/MusicPlayer";
+import {CERTIFICATES, CERTIFICATE_IMAGES, ILLUSTRATION_SRC, PRICE_ROWS, PRICING_LYRICS, WATERMARK_SRC} from "./constant";
 import {CertificateLightbox} from "./component/CertificateLightbox";
 import type {PricingCssVars} from "./type";
 import "./index.css";
@@ -23,6 +25,8 @@ export const PricingPage = () => {
                     <h1 className="pricing-page__title">診所服務價目表</h1>
                     <div className="pricing-page__subtitle">金之規範 ｜ 透明收費・專業認證・結構對位</div>
                 </div>
+
+                <MusicPlayer src={MusicAsset} lines={PRICING_LYRICS} />
 
                 <div className="pricing-page__single-wrap">
                     <div className="pricing-page__card">

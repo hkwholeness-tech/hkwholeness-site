@@ -1,5 +1,7 @@
 import {Link} from "react-router";
-import {EMAIL, MAP_EMBED_SRC, REMOTE_CASES, SCHEDULE, SPINE_CASES, WATERMARK_SRC, WHATSAPP_URL, XRAY_CASES} from "./constant";
+import MusicAsset from "./asset/my-hand-is-my-heart.m4a";
+import {MusicPlayer} from "../../component/MusicPlayer";
+import {CONTACT_LYRICS, EMAIL, MAP_EMBED_SRC, REMOTE_CASES, SCHEDULE, SPINE_CASES, WATERMARK_SRC, WHATSAPP_URL, XRAY_CASES} from "./constant";
 import type {ContactCssVars, ScheduleRow, VideoCase} from "./type";
 import "./index.css";
 
@@ -72,6 +74,8 @@ export const ContactPage = () => {
 
                 <h1 className="contact-page__title">聯絡我們與好轉見證</h1>
                 <div className="contact-page__tagline">土之厚德 ｜ 承載萬物・扎根落實・真實見證</div>
+
+                <MusicPlayer src={MusicAsset} lines={CONTACT_LYRICS} />
 
                 <h4 className="contact-page__section-title">診所地址與聯絡資訊</h4>
                 <div className="contact-page__grid">

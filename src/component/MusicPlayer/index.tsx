@@ -1,10 +1,10 @@
 import React from "react";
+import PlayActiveImage from "./asset/play-active.webp";
+import PlayImage from "./asset/play.webp";
 import "./index.css";
 
 interface Props {
     src: string;
-    idleImage: string;
-    activeImage: string;
     lines: {time: number; text: string}[];
 }
 
@@ -52,8 +52,19 @@ export const MusicPlayer = (props: Props) => {
             }
         });
 
+        // 點進 YouTube 影片時停音樂，避免兩邊同時有聲
+        const pauseForVideo = () => {
+            const frame = document.activeElement;
+            if (frame instanceof HTMLIFrameElement && frame.src.includes("youtube.com")) {
+                removeUnlock();
+                audio.pause();
+            }
+        };
+        window.addEventListener("blur", pauseForVideo);
+
         return () => {
             isMounted = false;
+            window.removeEventListener("blur", pauseForVideo);
             removeUnlock();
         };
     }, []);
@@ -75,8 +86,8 @@ export const MusicPlayer = (props: Props) => {
     return (
         <div ref={rootRef} className="music-player" data-playing={isPlaying}>
             <button type="button" className="music-player__button" title="點擊切換播放/暫停" aria-label="聆聽" aria-pressed={isPlaying} onClick={toggle}>
-                <img src={props.idleImage} className="music-player__img music-player__img--idle" alt="" />
-                <img src={props.activeImage} className="music-player__img music-player__img--glow" alt="" />
+                <img src={PlayImage} className="music-player__img music-player__img--idle" alt="" />
+                <img src={PlayActiveImage} className="music-player__img music-player__img--glow" alt="" />
             </button>
             <div className="music-player__lyrics">
                 {props.lines.slice(first, first + 2).map((line, i) => (

@@ -16,6 +16,7 @@ import Case7Before from "./asset/case7-before.jpg";
 import Case8After from "./asset/case8-after.jpg";
 import Case8Before from "./asset/case8-before.jpg";
 import EarthImage from "./asset/earth.webp";
+import {CHORUS, VERSE, timed} from "../../component/MusicPlayer/lyrics";
 import type {ScheduleRow, VideoCase, XrayCase} from "./type";
 
 export const WATERMARK_SRC = EarthImage;
@@ -260,4 +261,15 @@ export const XRAY_CASES: XrayCase[] = [
             },
         ],
     },
+];
+
+// 時間（秒）對應 my-hand-is-my-heart.m4a，換音樂時要重新對時
+export const CONTACT_LYRICS = [
+    ...timed(VERSE, [16.0, 22.4, 29.4, 36.2]),
+    ...timed(CHORUS, [41.7, 44.7, 48.2, 51.5]),
+    ...timed(CHORUS, [54.5, 57.6, 61.1, 64.5]),
+    ...timed(VERSE, [97.6, 104.5, 110.9, 117.0]),
+    ...timed(CHORUS, [123.0, 126.2, 129.8, 132.9]),
+    ...timed(CHORUS, [136.0, 139.1, 142.5, 145.9]),
+    ...timed(CHORUS.slice(2), [152.8, 161.3]),
 ];

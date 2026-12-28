@@ -99,7 +99,7 @@
 - `<audio>`（`Home/index.tsx` 的 `music.mp3`）無 `loop`：每輪只播一次。
 - 播完觸發 `ended`，將 `isPlaying` 設為 `false`，聆聽按鈕回到 idle。
 - 再次 `play()` 時若 `audio.ended`，先將 `currentTime` 歸零再播。
-- 點擊任一元素導航前 `fadeOut(1000ms)` 淡出；離開首頁時 pause。`/theory` 有自己的聆聽鍵（見 4.2）；其他內容頁沒有音訊。
+- 點擊任一元素導航前 `fadeOut(1000ms)` 淡出；離開首頁時 pause。`/theory`、`/spirit`、`/contact`、`/pricing` 有自己的聆聽鍵（見 4.2）；`/charity` 暫未有音樂。
 - 播放時重啟歌詞動畫（雙行歌詞）。
 
 **版面**
@@ -119,6 +119,7 @@
 
 - 標題「善用五行破解人生逆境大論」。
 - 內容以結構化資料渲染：五行流程節點（火→土→金→水→木→火）、五個代碼章節（`CODE_SECTIONS`，各有主題色）、三大策略（`STRATEGIES`）、告世人書。
+- 「聆聽」鍵與逐句歌詞同 4.2，音樂 `Spirit/asset/qi-needle-follows-heart.m4a`（約 2 分 58 秒），歌詞時間在 `Spirit/constant.ts`。
 - 以「火」圖作浮水印。
 
 ### 4.4 聯絡見證 `/contact`
@@ -130,6 +131,7 @@
 3. **脊椎矯正個案分享**：`SPINE_CASES`（YouTube 嵌入）。
 4. **脊椎矯正影像對比**：`XRAY_CASES`，每案含治療前／後（部分含第二療程）影像與描述。
 
+- 「聆聽」鍵與逐句歌詞同 4.2，音樂 `Contact/asset/my-hand-is-my-heart.m4a`（約 2 分 57 秒），歌詞時間在 `Contact/constant.ts`；點進 YouTube 影片時音樂會暫停。
 - 頂部快捷按鈕（跳至好轉個案 / 返回首頁），以「土」圖作浮水印。
 
 ### 4.5 收費認證 `/pricing`
@@ -137,6 +139,7 @@
 - **全面照顧計劃**價目表（`PRICE_ROWS`）：檢查費 $300、X-Ray 照片 $380、氣針療程 $1,000／次。
 - **專業資歷與權威認證**：`CERTIFICATES` 清單 + `CERTIFICATE_IMAGES` 證書縮圖。
 - 證書點擊開啟 `CertificateLightbox` 燈箱，可放大與前後切換；`activeCert` 為 `null` 時關閉。
+- 「聆聽」鍵與逐句歌詞同 4.2，音樂 `Pricing/asset/fingertip-falling-needle.m4a`（約 1 分 59 秒），歌詞時間在 `Pricing/constant.ts`。
 - 以「金」圖作浮水印、插圖作裝飾。
 
 ### 4.6 慈善教學 `/charity`

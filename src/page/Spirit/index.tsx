@@ -1,6 +1,9 @@
 import React from "react";
 import {Link} from "react-router";
 import FireImage from "./asset/fire.webp";
+import MusicAsset from "./asset/qi-needle-follows-heart.m4a";
+import {MusicPlayer} from "../../component/MusicPlayer";
+import {SPIRIT_LYRICS} from "./constant";
 import type {SpiritCssVars} from "./type";
 import "./index.css";
 
@@ -70,6 +73,8 @@ export const SpiritPage = () => {
                     </Link>
                     <h1 className="spirit-page__title">善用五行破解人生逆境大論</h1>
                 </div>
+
+                <MusicPlayer src={MusicAsset} lines={SPIRIT_LYRICS} />
 
                 <div className="spirit-page__intro">
                     <p>
