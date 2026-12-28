@@ -462,8 +462,6 @@
         align-items: center;
         margin-top: 5px;
         margin-bottom: 25px;
-        /* 讓出左上角「隨聽」鍵的高度 */
-        padding-top: 80px;
     }
 
     .charity-page__top-back {

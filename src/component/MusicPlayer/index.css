@@ -87,18 +87,27 @@
     }
 }
 
-/* 「隨聽」鍵：放在所在容器（需 position: relative）的左上角 */
+/* 「隨聽」鍵：靠左，與頁首「返回首頁」鍵同一排（水頁） */
 .music-player--shuffle {
     position: absolute;
-    top: 30px;
+    top: 16px;
     left: 40px;
     z-index: 10;
     margin: 0;
 }
 
+/* 窄螢幕「返回首頁」在頁首最下方：用零高度的位置往上對齊它 */
 @media (max-width: 768px) {
     .music-player--shuffle {
-        top: 20px;
-        left: 15px;
+        position: relative;
+        top: 0;
+        left: 0;
+        height: 0;
+    }
+
+    .music-player--shuffle .music-player__button {
+        position: absolute;
+        top: -97px;
+        left: 0;
     }
 }
