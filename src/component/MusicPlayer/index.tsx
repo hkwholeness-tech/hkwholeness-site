@@ -2,6 +2,7 @@ import React from "react";
 import PlayActiveImage from "./asset/play-active.webp";
 import PlayImage from "./asset/play.webp";
 import ShuffleActiveImage from "./asset/label-shuffle-active.webp";
+import ShuffleImage from "./asset/label-shuffle.webp";
 import "./index.css";
 
 interface Track {
@@ -29,11 +30,12 @@ export const MusicPlayer = (props: Props) => {
     const [trackIndex, setTrackIndex] = React.useState<number | null>(null);
     const queueRef = React.useRef<number[]>([]);
     const removeUnlockRef = React.useRef(() => {});
-    // 「隨聽」鍵平時隱藏，滑鼠移到或手指點到石面才顯示
+    // 「隨聽」鍵平時隱藏，滑鼠移到或手指點到石面才發光顯示；啟動後字轉金色
     const [isShuffleShown, setIsShuffleShown] = React.useState(false);
     const shuffleRef = React.useRef<HTMLButtonElement>(null);
     // 觸控時第一下只顯示，第二下才算點選
     const revealOnlyRef = React.useRef(false);
+    const hideTimerRef = React.useRef<number | undefined>(undefined);
     const track = trackIndex === null ? undefined : props.playlist?.[trackIndex];
     const lines = track?.lines ?? props.lines;
 
@@ -96,18 +98,24 @@ export const MusicPlayer = (props: Props) => {
         revealOnlyRef.current = event.pointerType !== "mouse" && !isShuffleShown;
     };
 
-    const onShuffleClick = (event: React.MouseEvent) => {
+    const onShuffleClick = () => {
         if (revealOnlyRef.current) {
             revealOnlyRef.current = false;
             setIsShuffleShown(true);
             return;
         }
         toggleShuffle();
-        // 觸控點選後收起；滑鼠仍停在石面上就照樣顯示
-        if (!event.currentTarget.matches(":hover") || window.matchMedia("(hover: none)").matches) {
-            setIsShuffleShown(false);
+    };
+
+    // 觸控沒有「移開」：點選後停兩秒讓人看到顏色再收起
+    const onShufflePointerUp = (event: React.PointerEvent) => {
+        window.clearTimeout(hideTimerRef.current);
+        if (event.pointerType !== "mouse" && !revealOnlyRef.current) {
+            hideTimerRef.current = window.setTimeout(() => setIsShuffleShown(false), 2000);
         }
     };
+
+    React.useEffect(() => () => window.clearTimeout(hideTimerRef.current), []);
 
     // 點到別處就收起
     React.useEffect(() => {
@@ -225,9 +233,11 @@ export const MusicPlayer = (props: Props) => {
                         onPointerEnter={event => event.pointerType === "mouse" && setIsShuffleShown(true)}
                         onPointerLeave={event => event.pointerType === "mouse" && setIsShuffleShown(false)}
                         onPointerDown={onShufflePointerDown}
+                        onPointerUp={onShufflePointerUp}
                         onClick={onShuffleClick}
                     >
-                        <img src={ShuffleActiveImage} className="music-player__img" alt="" />
+                        <img src={ShuffleImage} className="music-player__img music-player__shuffle-idle" alt="" />
+                        <img src={ShuffleActiveImage} className="music-player__img music-player__shuffle-on" alt="" />
                     </button>
                 )}
             </div>

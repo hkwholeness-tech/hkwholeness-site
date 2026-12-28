@@ -107,12 +107,24 @@
     background: transparent;
     opacity: 0;
     cursor: pointer;
-    transition: opacity 0.3s ease-in-out;
+    transition:
+        opacity 0.3s ease-in-out,
+        filter 0.3s ease-in-out;
     -webkit-tap-highlight-color: transparent;
 }
 
 .music-player__shuffle[data-show="true"],
 .music-player__shuffle:focus-visible {
+    opacity: 1;
+    filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.9));
+}
+
+.music-player__shuffle-on,
+.music-player__shuffle[aria-pressed="true"] .music-player__shuffle-idle {
+    opacity: 0;
+}
+
+.music-player__shuffle[aria-pressed="true"] .music-player__shuffle-on {
     opacity: 1;
 }
 
