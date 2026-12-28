@@ -9,7 +9,7 @@ import {DesktopLyricsPanel} from "./component/DesktopLyricsPanel";
 import {FiveElementsWheel} from "./component/FiveElementsWheel";
 import {HeaderContact} from "./component/HeaderContact";
 import {MobileTopBar} from "./component/MobileTopBar";
-import {VerticalTitle} from "./component/VerticalTitle";
+import {HeadingTitle} from "./component/HeadingTitle";
 import {useBackgroundMusic} from "./hook/useBackgroundMusic";
 import {useFiveElementsWheel} from "./hook/useFiveElementsWheel";
 import type {CycloneCssVars, FiveElement} from "./type";
@@ -46,7 +46,7 @@ export const HomePage = () => {
                 <main className="home-page__main">
                     <div className="home-page__card" style={cycloneStyle}>
                         <DesktopLyricsPanel isPlaying={isPlaying} lyricsActive={lyricsActive} onToggle={toggle} />
-                        <VerticalTitle />
+                        <HeadingTitle />
                         <MobileTopBar isPlaying={isPlaying} lyricsActive={lyricsActive} onToggle={toggle} />
                         <FiveElementsWheel rotation={rotation} glowingId={glowingId} onSelect={onSelectElement} onSpinEnd={handleSpinEnd} onCenterClick={openPin} belowCenter={isPinOpen && <PinPad compact onSubmit={login} onSuccess={enterIntranet} onDismiss={() => setIsPinOpen(false)} />} />
                         <BookingButton variant="desktop" />

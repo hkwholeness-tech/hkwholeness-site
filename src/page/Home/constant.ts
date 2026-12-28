@@ -15,7 +15,7 @@ import WoodActiveImage from "./asset/wood-active.webp";
 import WoodImage from "./asset/wood.webp";
 import type {FiveElement} from "./type";
 
-export const PAGE_HEADING = "五行氣針，天醫濟世";
+export const PAGE_HEADING_LINES = ["一切痛苦　皆有處方", "五行氣針　天醫濟世"];
 
 export const LYRICS_LINE_1 = "氣針隨心發，天醫救萬人。";
 export const LYRICS_LINE_2 = "我手即我心，我心可落針，";

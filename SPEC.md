@@ -104,8 +104,9 @@
 
 **版面**
 
-- 桌面：`VerticalTitle`（直式標題）、`DesktopLyricsPanel`。
-- 手機：`MobileTopBar`（標題 + 歌詞 + 播放鍵）。
+- 標題兩行「一切痛苦　皆有處方／五行氣針　天醫濟世」（`PAGE_HEADING_LINES`），置於上方中央，與左「聆聽」、右「預約」上下置中。
+- 桌面：`HeadingTitle`、`DesktopLyricsPanel`。
+- 手機：`MobileTopBar`（聆聽鍵 + 標題 + 預約鍵一列，歌詞在下）。
 - 頁首：標誌靠左、電話靠右；「聆聽」與 WhatsApp 預約按鈕（`BookingButton`）左右對稱、跟頁面捲動；地址與電話同在頁首（`HeaderContact`）：寬螢幕一行，窄螢幕靠右分行。
 
 ### 4.2 治療理論 `/theory`
