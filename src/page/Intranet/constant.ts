@@ -3,8 +3,6 @@ import type {ElementId, FiveElement} from "../Home/type";
 
 export const INTRANET_TITLE = "全治氣針職員內聯網";
 
-// 示範版密碼：寫在公開的前端程式裡，沒有保護作用，接真實資料前必須改為伺服器驗證
-export const DEMO_PIN = "000000";
 export const PIN_STORAGE_KEY = "intranet-demo-unlocked";
 export const SESSION_STORAGE_KEY = "intranet-session";
 export const CALENDAR_URL = "https://calendar.google.com/calendar/r";

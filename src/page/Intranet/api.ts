@@ -1,16 +1,10 @@
-import {DEMO_PIN, PIN_STORAGE_KEY, SESSION_STORAGE_KEY} from "./constant";
+import {PIN_STORAGE_KEY, SESSION_STORAGE_KEY} from "./constant";
 
 // 診所系統（staff.hkwholeness.com）核對密碼；工具連結由它即時產生，不寫在網站裡
 export const SERVER = "https://staff.hkwholeness.com";
 
-/** 成功回 null，否則回要顯示的錯誤。000000 只進示範版面，拿不到任何資料。 */
+/** 成功回 null，否則回要顯示的錯誤。 */
 export const login = async (pin: string): Promise<string | null> => {
-    if (pin === DEMO_PIN) {
-        window.sessionStorage.removeItem(SESSION_STORAGE_KEY);
-        window.sessionStorage.setItem(PIN_STORAGE_KEY, "1");
-        return null;
-    }
-
     try {
         const response = await fetch(`${SERVER}/s/login`, {method: "POST", body: new URLSearchParams({pin})});
         if (!response.ok) {
