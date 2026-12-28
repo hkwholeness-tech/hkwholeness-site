@@ -51,10 +51,12 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    min-height: 128px;
+    min-height: 64px;
 }
 
 .music-player__line {
+    display: flex;
+    gap: 1em;
     font-family: "LXGW WenKai TC", "DFKai-SB", serif;
     font-size: 20px;
     font-weight: 700;
@@ -79,7 +81,7 @@
     }
 
     .music-player__lyrics {
-        min-height: 103px;
+        min-height: 52px;
     }
 
     .music-player__line {
