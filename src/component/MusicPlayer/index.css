@@ -86,3 +86,19 @@
         font-size: 16px;
     }
 }
+
+/* 「隨聽」鍵：放在所在容器（需 position: relative）的左上角 */
+.music-player--shuffle {
+    position: absolute;
+    top: 30px;
+    left: 40px;
+    z-index: 10;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .music-player--shuffle {
+        top: 20px;
+        left: 15px;
+    }
+}
